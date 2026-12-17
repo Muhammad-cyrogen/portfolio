@@ -262,4 +262,57 @@ export class SettingsService {
     void this.revalidate.revalidateTags(['portfolio', 'about']);
     return updated;
   }
+
+  /**
+   * Exports all portfolio content as JSON backup (excludes admin password & encrypted Telegram token).
+   */
+  async exportBackup() {
+    const [
+      settings,
+      theme,
+      sections,
+      hero,
+      about,
+      projects,
+      services,
+      experience,
+      skills,
+      testimonials,
+      blogPosts,
+      cvs,
+      messages,
+    ] = await Promise.all([
+      this.getSiteSettings(),
+      this.prisma.themeConfig.findUnique({ where: { id: 'singleton' } }),
+      this.prisma.sectionConfig.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.heroContent.findUnique({ where: { id: 'singleton' } }),
+      this.prisma.aboutContent.findUnique({ where: { id: 'singleton' } }),
+      this.prisma.project.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.service.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.experience.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.skill.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.testimonial.findMany({ orderBy: { order: 'asc' } }),
+      this.prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' } }),
+      this.prisma.cvDocument.findMany({ orderBy: { lang: 'asc' } }),
+      this.prisma.contactMessage.findMany({ orderBy: { createdAt: 'desc' } }),
+    ]);
+
+    return {
+      exportedAt: new Date().toISOString(),
+      version: '1.1',
+      settings,
+      theme,
+      sections,
+      hero,
+      about,
+      projects,
+      services,
+      experience,
+      skills,
+      testimonials,
+      blogPosts,
+      cvs,
+      messages,
+    };
+  }
 }

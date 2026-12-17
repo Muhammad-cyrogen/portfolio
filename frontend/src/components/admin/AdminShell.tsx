@@ -27,6 +27,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { adminFetch } from '@/lib/admin-api';
+import { AdminFeedbackProvider } from './ToastConfirm';
 
 const NAV_ITEMS = [
   { href: '/admin', uz: 'Dashboard', en: 'Dashboard', icon: BarChart3 },
@@ -91,8 +92,23 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] text-sm font-mono text-[var(--text-secondary)]">
-        Admin panel yuklanmoqda...
+      <div className="flex min-h-screen bg-[var(--bg-primary)]">
+        <div className="hidden lg:block w-64 border-r border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 space-y-4">
+          <div className="h-9 w-36 rounded-xl bg-[var(--bg-elevated)] animate-pulse" />
+          <div className="space-y-2 pt-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} className="h-9 w-full rounded-xl bg-[var(--bg-elevated)]/70 animate-pulse" />
+            ))}
+          </div>
+        </div>
+        <div className="flex-1 p-8 space-y-6">
+          <div className="h-8 w-56 rounded-xl bg-[var(--bg-elevated)] animate-pulse" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-28 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] animate-pulse" />
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
@@ -186,7 +202,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-primary)]">
+    <AdminFeedbackProvider>
+      <div className="flex min-h-screen bg-[var(--bg-primary)]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-color)] bg-[var(--bg-secondary)]">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
@@ -244,5 +261,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </main>
       </div>
     </div>
+    </AdminFeedbackProvider>
   );
 }

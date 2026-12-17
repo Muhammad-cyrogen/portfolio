@@ -89,4 +89,9 @@ export class SettingsController {
   updateAbout(@Body() body: Record<string, unknown>) {
     return this.settingsService.updateAbout(body);
   }
+
+  @Get('backup')
+  exportBackup() {
+    return this.settingsService.exportBackup();
+  }
 }

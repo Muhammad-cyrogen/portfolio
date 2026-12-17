@@ -1,13 +1,15 @@
 'use client';
 
-import { KeyRound, Plus, Save, Send, Trash2 } from 'lucide-react';
+import { Download, KeyRound, Plus, Save, Send, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { LangTabs } from '@/components/admin/LangTabs';
 import { MediaPicker } from '@/components/admin/MediaPicker';
+import { useAdminFeedback } from '@/components/admin/ToastConfirm';
 import { adminFetch, ensureLangMap, type MultilingualMap } from '@/lib/admin-api';
 import type { SocialLinkItem } from '@/lib/types';
 
 export default function AdminSettingsPage() {
+  const { toast } = useAdminFeedback();
   const [siteName, setSiteName] = useState('Muhammadyusuf');
   const [logoUrl, setLogoUrl] = useState('');
   const [ogImageUrl, setOgImageUrl] = useState('');
@@ -98,13 +100,36 @@ export default function AdminSettingsPage() {
     }
   }
 
+  async function downloadBackup() {
+    try {
+      const data = await adminFetch<Record<string, unknown>>('/admin/backup');
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('JSON zaxira nusxasi yuklab olindi!');
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Backup xatosi', 'error');
+    }
+  }
+
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-heading text-2xl font-bold">Sozlamalar & Xavfsizlik</h1>
-        <button type="button" onClick={saveSettings} className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white">
-          <Save className="h-4 w-4" /> Saqlash
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={downloadBackup} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-bright)]">
+            <Download className="h-4 w-4" /> JSON Backup
+          </button>
+          <button type="button" onClick={saveSettings} className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white">
+            <Save className="h-4 w-4" /> Saqlash
+          </button>
+        </div>
       </div>
 
       {msg && <div className="rounded-xl border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 px-4 py-2.5 text-sm text-[var(--accent-bright)]">{msg}</div>}

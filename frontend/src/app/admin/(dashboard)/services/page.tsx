@@ -2,8 +2,10 @@
 
 import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { IconPicker } from '@/components/admin/IconPicker';
 import { LangTabs } from '@/components/admin/LangTabs';
 import { SortableList } from '@/components/admin/SortableList';
+import { useAdminFeedback } from '@/components/admin/ToastConfirm';
 import { adminFetch, ensureLangMap, type MultilingualMap } from '@/lib/admin-api';
 
 interface AdminService {
@@ -23,6 +25,7 @@ const empty = () => ({
 });
 
 export default function AdminServicesPage() {
+  const { toast, confirm } = useAdminFeedback();
   const [items, setItems] = useState<AdminService[]>([]);
   const [form, setForm] = useState(empty());
   const [editing, setEditing] = useState(false);
@@ -31,20 +34,26 @@ export default function AdminServicesPage() {
   useEffect(() => { void load(); }, []);
 
   async function save() {
-    if (form.id) {
-      await adminFetch(`/admin/services/${form.id}`, { method: 'PATCH', body: JSON.stringify(form) });
-    } else {
-      await adminFetch('/admin/services', { method: 'POST', body: JSON.stringify(form) });
+    try {
+      if (form.id) {
+        await adminFetch(`/admin/services/${form.id}`, { method: 'PATCH', body: JSON.stringify(form) });
+      } else {
+        await adminFetch('/admin/services', { method: 'POST', body: JSON.stringify(form) });
+      }
+      setEditing(false);
+      setForm(empty());
+      await load();
+      toast('Xizmat saqlandi!');
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Xatolik', 'error');
     }
-    setEditing(false);
-    setForm(empty());
-    await load();
   }
 
   async function remove(id: string) {
-    if (!window.confirm('Xizmatni o‘chirmoqchimisiz?')) return;
+    if (!(await confirm('Xizmatni o‘chirmoqchimisiz?'))) return;
     await adminFetch(`/admin/services/${id}`, { method: 'DELETE' });
     await load();
+    toast('Xizmat o‘chirildi');
   }
 
   async function reorder(next: AdminService[]) {
@@ -65,9 +74,9 @@ export default function AdminServicesPage() {
         <div className="space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-6">
           <LangTabs label="Sarlavha" value={form.title} onChange={(title) => setForm({ ...form, title })} />
           <LangTabs label="Tavsif" value={form.description} onChange={(description) => setForm({ ...form, description })} multiline />
-          <div className="grid gap-4 sm:grid-cols-2 items-center">
-            <input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="Lucide ikonka nomi (Globe, Bot, Sparkles...)" className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-mono" />
-            <label className="flex items-center gap-2 text-sm">
+          <div className="grid gap-4 sm:grid-cols-2 items-start">
+            <IconPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} />
+            <label className="flex items-center gap-2 text-sm sm:pt-7">
               <input type="checkbox" checked={form.isVisible} onChange={(e) => setForm({ ...form, isVisible: e.target.checked })} />
               Saytda ko‘rinsin
             </label>

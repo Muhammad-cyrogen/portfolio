@@ -2,7 +2,9 @@
 
 import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { IconPicker } from '@/components/admin/IconPicker';
 import { SortableList } from '@/components/admin/SortableList';
+import { useAdminFeedback } from '@/components/admin/ToastConfirm';
 import { adminFetch } from '@/lib/admin-api';
 
 interface AdminSkill {
@@ -17,6 +19,7 @@ interface AdminSkill {
 const empty = () => ({ id: '', name: '', category: 'frontend', icon: 'Code2', level: 85, showInMarquee: true });
 
 export default function AdminSkillsPage() {
+  const { toast, confirm } = useAdminFeedback();
   const [items, setItems] = useState<AdminSkill[]>([]);
   const [form, setForm] = useState(empty());
   const [editing, setEditing] = useState(false);
@@ -25,20 +28,26 @@ export default function AdminSkillsPage() {
   useEffect(() => { void load(); }, []);
 
   async function save() {
-    if (form.id) {
-      await adminFetch(`/admin/skills/${form.id}`, { method: 'PATCH', body: JSON.stringify(form) });
-    } else {
-      await adminFetch('/admin/skills', { method: 'POST', body: JSON.stringify(form) });
+    try {
+      if (form.id) {
+        await adminFetch(`/admin/skills/${form.id}`, { method: 'PATCH', body: JSON.stringify(form) });
+      } else {
+        await adminFetch('/admin/skills', { method: 'POST', body: JSON.stringify(form) });
+      }
+      setEditing(false);
+      setForm(empty());
+      await load();
+      toast('Texnologiya saqlandi!');
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Xatolik', 'error');
     }
-    setEditing(false);
-    setForm(empty());
-    await load();
   }
 
   async function remove(id: string) {
-    if (!window.confirm('O‘chirmoqchimisiz?')) return;
+    if (!(await confirm('Texnologiyani o‘chirmoqchimisiz?'))) return;
     await adminFetch(`/admin/skills/${id}`, { method: 'DELETE' });
     await load();
+    toast('O‘chirildi');
   }
 
   async function reorder(next: AdminSkill[]) {
@@ -57,7 +66,7 @@ export default function AdminSkillsPage() {
 
       {editing && (
         <div className="space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] p-6">
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nomi (React, NestJS...)" className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm" />
             <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm">
               <option value="frontend">frontend</option>
@@ -66,9 +75,9 @@ export default function AdminSkillsPage() {
               <option value="nocode">nocode</option>
               <option value="ai">ai</option>
             </select>
-            <input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="Lucide icon" className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-mono" />
             <input type="number" min={0} max={100} value={form.level} onChange={(e) => setForm({ ...form, level: Number(e.target.value) })} placeholder="Daraja %" className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm" />
           </div>
+          <IconPicker value={form.icon} onChange={(icon) => setForm({ ...form, icon })} />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={form.showInMarquee} onChange={(e) => setForm({ ...form, showInMarquee: e.target.checked })} />
             Marquee lentasida ko‘rsatish
