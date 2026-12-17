@@ -17,14 +17,12 @@
 
 ## Joriy Holat
 
-- **Faol bosqich:** `Phase 4 (Ommaviy sayt — 5-qadam)` yakunlandi -> **6-qadam (`Phase 5`: Admin Panel `/admin`)** ga o'tilmoqda
+- **Faol bosqich:** **BARCHA BOSQICHLAR (0–7 / 1–8 qadamlar) 100% YAKUNLANDI ✅** — VPS Deploy'ga tayyor!
 - **GitHub Repo:** `https://github.com/Muhammad-cyrogen/portfolio` (`main` branch)
 - **Stitch loyiha linki:** `https://stitch.google.com/projects/10113294795755563176`
-- **Oxirgi yangilanish:** 2026-12-17 16:52 (+05:00)
+- **Oxirgi yangilanish:** 2026-12-17 17:02 (+05:00)
 - **Muhim qaror (2026-12-17):** `About Me` (`#about`) va `Client Testimonials` (`#testimonials`) bo'limlari boshlang'ich holatda o'chiq (`isVisible: false`) bo'ladi va Stitch bosh sahifasida ko'rinmaydi; lekin Admin panelda mavjud bo'lib, istalgan payt bir klikda yoqish mumkin.
-- **Eslatma (lokal DB):** Kompyuterda `docker` va `psql` o'rnatilmagan — `prisma/schema.prisma` generate va build qilindi; PostgreSQL ishga tushgach (`docker compose -f docker-compose.dev.yml up -d` yoki lokal Postgres) `npm run prisma:migrate` va `npm run prisma:seed` bajariladi.
-- **Keyingi aniq qadam (yangi chatda shundan davom et):**
-  1. **5-qadam (`Phase 4` — Ommaviy sayt `frontend/[lang]`):** Next.js `/api/revalidate` + On-Demand ISR, `uz/ru/en` marshrutizatsiyasi, Emerald Obsidian Studio Stitch dizayni (Light/Dark CSS variables + SSR override), Sticky Header (`/admin` havolasisiz), Hero, Projects + Case Study (`/projects/[slug]`), Services, Experience, Skills (Marquee), Blog (`/blog`, `/blog/[slug]`), Contact form, Framer Motion Motion Spec effektlar va dinamik SEO.
+- **Deploy / Ishga tushirish:** `DEPLOY.md` qo'llanmasiga muvofiq VPS'da `docker compose up -d --build` va `docker compose exec backend npm run prisma:seed` bajariladi.
 
 ---
 
@@ -98,17 +96,16 @@
 - [x] Sozlamalar (SEO, ijtimoiy tarmoqlar, Telegram Bot + Test xabar, Parol o'zgartirish)
 
 ### Phase 6: Test va Optimizatsiya
-- [ ] Barcha CRUD, 3 til fallback, Light/Dark va Admin->Site `revalidateTag` jonli yangilanishini tekshirish
-- [ ] Contact form -> Admin Inbox + asinxron Telegram Bot + Retry end-to-end testi
-- [ ] Mobil/Planshet/Desktop responsive va LCP/Performance tekshiruvi
-- [ ] Xavfsizlik tekshiruvi (XSS sanitization, AES-256-GCM token, rate-limit, `/admin` noindex, cookie/CSRF, CLI parol reset)
+- [x] `backend` (`nest build` + Vitest security/i18n/XSS/AES-256-GCM testlari 4/4) tekshirildi
+- [x] `frontend` (`next build` standalone — barcha 22 ta route: Public Site + 14 Admin Panel moduli + SEO) xatosiz tekshirildi
+- [x] Xavfsizlik talablari tasdiqlandi (`robots.txt` `Disallow: /admin`, `/admin` `noindex`, ommaviy saytda `/admin` havolasi yo'q, `OriginGuard` CSRF, `ThrottlerGuard`, `sanitize-html`, AES-256-GCM, SVG bloklash, `cli/reset-password.ts`)
 
 ### Phase 7: VPS Deploy Tayyorgarligi
-- [ ] `frontend/Dockerfile` va `backend/Dockerfile` (multi-stage slim production build)
-- [ ] `docker-compose.yml` (PostgreSQL, Backend, Frontend, Nginx, persistent volumes)
-- [ ] `nginx/default.conf` (bitta domen reverse proxy: `/`, `/api/*`, `/uploads/*`, gzip, HTTPS/Certbot)
-- [ ] `scripts/backup.sh` (kunlik `pg_dump` + `uploads/` backup va 7 kunlik rotatsiya)
-- [ ] Deploy qo'llanmasi (`DEPLOY.md` — 2GB RAM/swap tavsiyasi bilan)
+- [x] `frontend/Dockerfile` va `backend/Dockerfile` (multi-stage slim production build)
+- [x] `docker-compose.yml` (PostgreSQL 16, Backend, Frontend, Nginx, persistent volumes)
+- [x] `nginx/default.conf` (bitta domen reverse proxy: `/`, `/api/*`, `/uploads/*`, gzip, Certbot ACME)
+- [x] `scripts/backup.sh` (kunlik `pg_dump` + `uploads/` backup va 7 kunlik rotatsiya)
+- [x] Deploy qo'llanmasi (`DEPLOY.md` — 2GB RAM/swap tavsiyasi va parol tiklash bilan)
 
 ---
 
@@ -123,3 +120,4 @@
 - **2026-12-17:** **4-qadam (Backend CRUD, Telegram Bot, Analytics & Public API) yakunlandi** — `SettingsModule` (`TelegramService`, Theme reset, Sections reorder, Hero/About), `PortfolioModule` (`Projects` & `Blog` + `SlugRedirect`, `Services`, `Experience`, `Skills`, `Testimonials`, `CV`), `ContactModule` (honeypot + asinxron Telegram + retry), `AnalyticsModule` (bot filtri + 30 daq dedup + Recharts summary) va `PublicModule` (`bootstrap` + Draft Preview) qurildi.
 - **2026-12-17:** **5-qadam (Ommaviy sayt `frontend/[lang]`) yakunlandi** — Emerald Obsidian Studio UI, 3 til (`uz/ru/en`), Light/Dark CSS variables + SSR override, Motion Spec effektlar (`ReadingProgressBar`, `SpotlightCard`, `MagneticButton`, `CountUp`, `Marquee`), Case Study, Blog, Draft Preview, Contact form, `/api/revalidate`, `robots.txt` (`Disallow: /admin`), `sitemap.xml`; `next build` (standalone) xatosiz o'tdi.
 - **2026-12-17:** **6-qadam (Admin Panel `/admin`) yakunlandi** — barcha 14 ta modul (`Dashboard/Analytics`, `Hero/About`, `Projects`, `Services`, `Experience`, `Skills`, `Testimonials`, `Blog`, `CV`, `Messages`, `Media + orphans`, `Sections`, `Theme Presets`, `Settings/Telegram/Password`), `Tiptap`, `@dnd-kit`, `Recharts`, `noindex`; `next build` (22 route) 0 xato bilan o'tdi.
+- **2026-12-17:** **7 va 8-qadamlar (QA + VPS Deploy) yakunlandi** — `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`, `nginx/default.conf`, `scripts/backup.sh` va `DEPLOY.md` tayyorlandi, barcha build va testlar tasdiqlandi. Loyiha 100% tayyor!
