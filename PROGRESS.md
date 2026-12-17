@@ -17,14 +17,14 @@
 
 ## Joriy Holat
 
-- **Faol bosqich:** `Phase 3 (Backend Core)` yakunlandi -> `Phase 3.2 (Backend CRUD, Telegram Bot, Analytics & Public Bootstrap API)` ga tayyor
+- **Faol bosqich:** `Phase 3 (To'liq Backend API — 3 va 4-qadamlar)` yakunlandi -> **5-qadam (`Phase 4`: Ommaviy sayt `frontend/[lang]`)** ga tayyor
 - **GitHub Repo:** `https://github.com/Muhammad-cyrogen/portfolio` (`main` branch)
 - **Stitch loyiha linki:** `https://stitch.google.com/projects/10113294795755563176`
-- **Oxirgi yangilanish:** 2026-12-17 16:41 (+05:00)
+- **Oxirgi yangilanish:** 2026-12-17 16:46 (+05:00)
 - **Muhim qaror (2026-12-17):** `About Me` (`#about`) va `Client Testimonials` (`#testimonials`) bo'limlari boshlang'ich holatda o'chiq (`isVisible: false`) bo'ladi va Stitch bosh sahifasida ko'rinmaydi; lekin Admin panelda mavjud bo'lib, istalgan payt bir klikda yoqish mumkin.
 - **Eslatma (lokal DB):** Kompyuterda `docker` va `psql` o'rnatilmagan — `prisma/schema.prisma` generate va build qilindi; PostgreSQL ishga tushgach (`docker compose -f docker-compose.dev.yml up -d` yoki lokal Postgres) `npm run prisma:migrate` va `npm run prisma:seed` bajariladi.
 - **Keyingi aniq qadam (yangi chatda shundan davom et):**
-  1. **4-qadam (`Phase 3.2` — Backend CRUD, Telegram Bot & Analytics):** `settings`, `theme`, `sections`, `hero`, `about`, `projects` (`SlugRedirect` + DnD), `services`, `experience`, `skills`, `testimonials`, `blog` (`SlugRedirect`), `cv`, `contact` (asinxron Telegram Bot + retry), `analytics` (bot-filtrlovchi + 30 daq dedup), `public/bootstrap` va Swagger (faqat dev'da).
+  1. **5-qadam (`Phase 4` — Ommaviy sayt `frontend/[lang]`):** Next.js `/api/revalidate` + On-Demand ISR, `uz/ru/en` marshrutizatsiyasi, Emerald Obsidian Studio Stitch dizayni (Light/Dark CSS variables + SSR override), Sticky Header (`/admin` havolasisiz), Hero, Projects + Case Study (`/projects/[slug]`), Services, Experience, Skills (Marquee), Blog (`/blog`, `/blog/[slug]`), Contact form, Framer Motion Motion Spec effektlar va dinamik SEO.
 
 ---
 
@@ -61,13 +61,13 @@
 - [x] `common` utilitalar: AES-256-GCM shifrlash, `sanitize-html`, i18n `uz` fallback helper (+ Vitest unit testlar)
 - [x] `revalidate` servisi (Next.js `/api/revalidate` webhook)
 - [x] `media` moduli (Multer + `sharp` WebP optimizatsiya + PDF validatsiya + orphan fayllarni topish/o'chirish; xom SVG bloklangan)
-- [ ] `settings` (Telegram token shifrlash + maskirovka), `theme`, `sections` (matnlar + order + visibility), `hero`, `about` modullari
-- [ ] `projects` (Case Study + `SlugRedirect` + reorder) va `services` modullari
-- [ ] `experience`, `skills`, `testimonials` modullari
-- [ ] `blog` (`SlugRedirect` + sanitized HTML) va `cv` (download counter bilan) modullari
-- [ ] `contact` moduli + asinxron Telegram Bot yuborish + `resend-telegram` + `telegram/test`
-- [ ] `analytics` moduli (bot User-Agent filtri + 30 daqiqa deduplication + summary)
-- [ ] `public/bootstrap` birlashtirilgan tezkor endpoint + Swagger (faqat dev'da)
+- [x] `settings` (Telegram token shifrlash + maskirovka), `theme`, `sections` (matnlar + order + visibility), `hero`, `about` modullari
+- [x] `projects` (Case Study + `SlugRedirect` + reorder) va `services` modullari
+- [x] `experience`, `skills`, `testimonials` modullari
+- [x] `blog` (`SlugRedirect` + sanitized HTML) va `cv` (download counter bilan) modullari
+- [x] `contact` moduli + asinxron Telegram Bot yuborish + `resend-telegram` + `telegram/test`
+- [x] `analytics` moduli (bot User-Agent filtri + 30 daqiqa deduplication + summary)
+- [x] `public/bootstrap` va `projects/:slug` / `blog/:slug` (3 til fallback + `SlugRedirect` + Draft Preview)
 
 ### Phase 4: Ommaviy Sayt (`frontend/[lang]`)
 - [ ] `/api/revalidate` endpoint + On-Demand ISR tag caching
@@ -120,3 +120,4 @@
 - **2026-12-17:** **Phase 2 yakunlandi** — GitHub (`Muhammad-cyrogen/portfolio`) ulandi, `backend/` (NestJS + Prisma 6 + 17 ta model + to'liq `seed.ts`) va `frontend/` (Next.js + Tailwind v4 + Stitch `Emerald Obsidian Studio` `variables.css` + shriftlar + anti-FOUC theme) qurildi va builddan muvaffaqiyatli o'tdi.
 - **2026-12-17:** `TZ.md` ga `5.3 Animatsiya va Vizual Effektlar (Motion Spec)` bo'limi qo'shildi (Dot-Grid + Aurora Glow, Cursor Spotlight Border, Magnetic CTA, Reading Progress Bar, Stagger/CountUp/Layout Filter/Marquee).
 - **2026-12-17:** **3-qadam (Backend Core & Security) yakunlandi** — `AuthModule` (faqat parol, `HttpOnly` JWT cookie, rate-limit, `mustChangePassword`), `cli/reset-password.ts`, `OriginGuard` (CSRF), `crypto.util.ts` (AES-256-GCM), `sanitize.util.ts` (XSS), `i18n.util.ts` (`uz` fallback), `RevalidateModule`, `MediaModule` (`sharp` WebP, PDF, xom SVG bloklash, orphan cleanup) qurildi; `nest build` va Vitest (4/4 test) muvaffaqiyatli o'tdi.
+- **2026-12-17:** **4-qadam (Backend CRUD, Telegram Bot, Analytics & Public API) yakunlandi** — `SettingsModule` (`TelegramService`, Theme reset, Sections reorder, Hero/About), `PortfolioModule` (`Projects` & `Blog` + `SlugRedirect`, `Services`, `Experience`, `Skills`, `Testimonials`, `CV`), `ContactModule` (honeypot + asinxron Telegram + retry), `AnalyticsModule` (bot filtri + 30 daq dedup + Recharts summary) va `PublicModule` (`bootstrap` + Draft Preview) qurildi.
