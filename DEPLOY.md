@@ -59,8 +59,8 @@ Agar VPS o'rniga bepul bulut servislaridan foydalanmoqchi bo'lsangiz:
 ### B. Render (NestJS Backend)
 1. [render.com](https://render.com) -> **New Web Service** -> `Muhammad-cyrogen/portfolio` reposini tanlang.
 2. **Root Directory:** `backend`
-3. **Build Command:** `npm ci && npx prisma generate && npm run build`
-4. **Start Command:** `npx prisma migrate deploy && node dist/main.js`
+3. **Build Command:** `npm ci --include=dev && npx prisma generate && npm run build`
+4. **Start Command:** `npm run start:render`
 5. **Health Check Path:** `/api/health`
 6. **Environment Variables:**
    - `NODE_ENV=production`
