@@ -100,19 +100,23 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const sidebarContent = (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-[var(--border-color)] px-5 py-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-primary)] font-mono text-xs font-bold text-white">
+        <Link
+          href="/uz"
+          onClick={() => setDrawerOpen(false)}
+          className="flex items-center gap-2.5 group"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-primary)] font-mono text-xs font-bold text-white group-hover:bg-[var(--accent-bright)] transition-colors">
             <Layers className="h-4 w-4" />
           </span>
           <div>
-            <div className="font-heading text-sm font-bold text-[var(--text-primary)]">
+            <div className="font-heading text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-bright)] transition-colors">
               Portfolio CMS
             </div>
             <div className="font-mono text-[10px] text-[var(--accent-bright)]">
               Admin Panel
             </div>
           </div>
-        </div>
+        </Link>
         <button
           type="button"
           onClick={() => setDrawerOpen(false)}
@@ -211,7 +215,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
           >
             <Menu className="h-4 w-4" />
           </button>
-          <span className="font-heading text-sm font-bold">Portfolio CMS</span>
+          <Link href="/uz" className="font-heading text-sm font-bold hover:text-[var(--accent-bright)] transition-colors">
+            Portfolio CMS
+          </Link>
           <span className="w-8" />
         </header>
 
