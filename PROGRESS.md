@@ -17,10 +17,10 @@
 
 ## Joriy Holat
 
-- **Faol bosqich:** `Phase 3 (To'liq Backend API — 3 va 4-qadamlar)` yakunlandi -> **5-qadam (`Phase 4`: Ommaviy sayt `frontend/[lang]`)** ga tayyor
+- **Faol bosqich:** `Phase 4 (Ommaviy sayt — 5-qadam)` yakunlandi -> **6-qadam (`Phase 5`: Admin Panel `/admin`)** ga o'tilmoqda
 - **GitHub Repo:** `https://github.com/Muhammad-cyrogen/portfolio` (`main` branch)
 - **Stitch loyiha linki:** `https://stitch.google.com/projects/10113294795755563176`
-- **Oxirgi yangilanish:** 2026-12-17 16:46 (+05:00)
+- **Oxirgi yangilanish:** 2026-12-17 16:52 (+05:00)
 - **Muhim qaror (2026-12-17):** `About Me` (`#about`) va `Client Testimonials` (`#testimonials`) bo'limlari boshlang'ich holatda o'chiq (`isVisible: false`) bo'ladi va Stitch bosh sahifasida ko'rinmaydi; lekin Admin panelda mavjud bo'lib, istalgan payt bir klikda yoqish mumkin.
 - **Eslatma (lokal DB):** Kompyuterda `docker` va `psql` o'rnatilmagan — `prisma/schema.prisma` generate va build qilindi; PostgreSQL ishga tushgach (`docker compose -f docker-compose.dev.yml up -d` yoki lokal Postgres) `npm run prisma:migrate` va `npm run prisma:seed` bajariladi.
 - **Keyingi aniq qadam (yangi chatda shundan davom et):**
@@ -70,16 +70,16 @@
 - [x] `public/bootstrap` va `projects/:slug` / `blog/:slug` (3 til fallback + `SlugRedirect` + Draft Preview)
 
 ### Phase 4: Ommaviy Sayt (`frontend/[lang]`)
-- [ ] `/api/revalidate` endpoint + On-Demand ISR tag caching
-- [ ] i18n (`uz`, `ru`, `en` + fallback) va Theme (`Light` / `Dark` CSS variables + SSR override) tizimi
-- [ ] Sticky Header (`SectionConfig.navLabel`), Footer, Back-to-Top (hech qanday `/admin` havolasisiz)
-- [ ] Hero (SSR `opacity: 1` LCP uchun, kod kartasi, statistika, CV yuklab olish) va About bo'limlari
-- [ ] Loyihalar bo'limi + alohida Case Study sahifasi (`/[lang]/projects/[slug]` + 301 slug redirect + Draft Preview)
-- [ ] Xizmatlar, Ish tajribasi (Timeline), Texnologiyalar (Marquee/Grid), Mijozlar fikrlari
-- [ ] Blog ro'yxati (`/[lang]/blog`) va Maqola sahifasi (`/[lang]/blog/[slug]` + 301 slug redirect + Draft Preview)
-- [ ] Contact bo'limi (aloqa kanallari + bog'lanish formasi + honeypot)
-- [ ] Framer Motion kreativ animatsiyalar (`prefers-reduced-motion` + mobil optimizatsiya)
-- [ ] Dinamik SEO (`generateMetadata`, `sitemap.xml`, `robots.txt` `Disallow: /admin`)
+- [x] `/api/revalidate` endpoint + On-Demand ISR tag caching
+- [x] i18n (`uz`, `ru`, `en` + fallback) va Theme (`Light` / `Dark` CSS variables + SSR override) tizimi
+- [x] Sticky Header (`SectionConfig.navLabel`), Footer, Back-to-Top (hech qanday `/admin` havolasisiz)
+- [x] Hero (SSR `opacity: 1` LCP uchun, Dot-Grid + Aurora Glow, kod kartasi, CountUp statistika, CV yuklab olish) va About bo'limlari
+- [x] Loyihalar bo'limi (kategoriya filtri + `layout` animatsiya) + alohida Case Study sahifasi (`/[lang]/projects/[slug]` + 301 slug redirect + Draft Preview)
+- [x] Xizmatlar, Ish tajribasi (Timeline), Texnologiyalar (Infinite Marquee), Mijozlar fikrlari
+- [x] Blog ro'yxati (`/[lang]/blog`) va Maqola sahifasi (`/[lang]/blog/[slug]` + 301 slug redirect + Draft Preview)
+- [x] Contact bo'limi (aloqa kanallari + bog'lanish formasi + honeypot)
+- [x] Framer Motion Motion Spec effektlar (`ReadingProgressBar`, `SpotlightCard`, `MagneticButton`, `ScrollReveal`, `prefers-reduced-motion`)
+- [x] Dinamik SEO (`generateMetadata`, `sitemap.xml`, `robots.txt` `Disallow: /admin`)
 
 ### Phase 5: Admin Panel (`frontend/admin`)
 - [ ] `/admin/login` (faqat parol) + birinchi kirishda majburiy parol almashtirish ekrani
@@ -121,3 +121,4 @@
 - **2026-12-17:** `TZ.md` ga `5.3 Animatsiya va Vizual Effektlar (Motion Spec)` bo'limi qo'shildi (Dot-Grid + Aurora Glow, Cursor Spotlight Border, Magnetic CTA, Reading Progress Bar, Stagger/CountUp/Layout Filter/Marquee).
 - **2026-12-17:** **3-qadam (Backend Core & Security) yakunlandi** — `AuthModule` (faqat parol, `HttpOnly` JWT cookie, rate-limit, `mustChangePassword`), `cli/reset-password.ts`, `OriginGuard` (CSRF), `crypto.util.ts` (AES-256-GCM), `sanitize.util.ts` (XSS), `i18n.util.ts` (`uz` fallback), `RevalidateModule`, `MediaModule` (`sharp` WebP, PDF, xom SVG bloklash, orphan cleanup) qurildi; `nest build` va Vitest (4/4 test) muvaffaqiyatli o'tdi.
 - **2026-12-17:** **4-qadam (Backend CRUD, Telegram Bot, Analytics & Public API) yakunlandi** — `SettingsModule` (`TelegramService`, Theme reset, Sections reorder, Hero/About), `PortfolioModule` (`Projects` & `Blog` + `SlugRedirect`, `Services`, `Experience`, `Skills`, `Testimonials`, `CV`), `ContactModule` (honeypot + asinxron Telegram + retry), `AnalyticsModule` (bot filtri + 30 daq dedup + Recharts summary) va `PublicModule` (`bootstrap` + Draft Preview) qurildi.
+- **2026-12-17:** **5-qadam (Ommaviy sayt `frontend/[lang]`) yakunlandi** — Emerald Obsidian Studio UI, 3 til (`uz/ru/en`), Light/Dark CSS variables + SSR override, Motion Spec effektlar (`ReadingProgressBar`, `SpotlightCard`, `MagneticButton`, `CountUp`, `Marquee`), Case Study, Blog, Draft Preview, Contact form, `/api/revalidate`, `robots.txt` (`Disallow: /admin`), `sitemap.xml`; `next build` (standalone) xatosiz o'tdi.
