@@ -17,14 +17,14 @@
 
 ## Joriy Holat
 
-- **Faol bosqich:** `Phase 2` yakunlandi -> `Phase 3 (Backend API)` ga tayyor
+- **Faol bosqich:** `Phase 3 (Backend Core)` yakunlandi -> `Phase 3.2 (Backend CRUD, Telegram Bot, Analytics & Public Bootstrap API)` ga tayyor
 - **GitHub Repo:** `https://github.com/Muhammad-cyrogen/portfolio` (`main` branch)
 - **Stitch loyiha linki:** `https://stitch.google.com/projects/10113294795755563176`
-- **Oxirgi yangilanish:** 2026-12-17 16:34 (+05:00)
+- **Oxirgi yangilanish:** 2026-12-17 16:41 (+05:00)
 - **Muhim qaror (2026-12-17):** `About Me` (`#about`) va `Client Testimonials` (`#testimonials`) bo'limlari boshlang'ich holatda o'chiq (`isVisible: false`) bo'ladi va Stitch bosh sahifasida ko'rinmaydi; lekin Admin panelda mavjud bo'lib, istalgan payt bir klikda yoqish mumkin.
 - **Eslatma (lokal DB):** Kompyuterda `docker` va `psql` o'rnatilmagan — `prisma/schema.prisma` generate va build qilindi; PostgreSQL ishga tushgach (`docker compose -f docker-compose.dev.yml up -d` yoki lokal Postgres) `npm run prisma:migrate` va `npm run prisma:seed` bajariladi.
 - **Keyingi aniq qadam (yangi chatda shundan davom et):**
-  1. **`Phase 3` (Backend Core & API):** `auth` moduli (faqat parol, `mustChangePassword`, JWT HttpOnly cookie, rate-limit, CSRF, `cli/reset-password.ts`), `common` utilitalar (AES-256-GCM, `sanitize-html`, i18n `uz` fallback), `revalidate`, `media` (WebP + PDF + orphan cleanup), va barcha CRUD + Telegram Bot + Analytics + `public/bootstrap` endpointlarini qurish.
+  1. **4-qadam (`Phase 3.2` — Backend CRUD, Telegram Bot & Analytics):** `settings`, `theme`, `sections`, `hero`, `about`, `projects` (`SlugRedirect` + DnD), `services`, `experience`, `skills`, `testimonials`, `blog` (`SlugRedirect`), `cv`, `contact` (asinxron Telegram Bot + retry), `analytics` (bot-filtrlovchi + 30 daq dedup), `public/bootstrap` va Swagger (faqat dev'da).
 
 ---
 
@@ -57,10 +57,10 @@
 - [x] `backend/prisma/seed.ts` (eski saytdagi 6 loyiha, 6 xizmat, 10 skill, ijtimoiy tarmoqlar, 9 bo'lim nomi `about`/`testimonials` `isVisible: false`, Emerald Obsidian theme + boshlang'ich `admin` paroli) yozildi
 
 ### Phase 3: Backend API (NestJS)
-- [ ] `auth` moduli (faqat parol, `mustChangePassword`, JWT HttpOnly cookie, refresh, rate-limit, Origin/CSRF tekshiruv, parol o'zgartirish) + `cli/reset-password.ts`
-- [ ] `common` utilitalar: AES-256-GCM shifrlash, `sanitize-html`, i18n `uz` fallback helper
-- [ ] `revalidate` servisi (Next.js `/api/revalidate` webhook)
-- [ ] `media` moduli (Multer + `sharp` WebP optimizatsiya + PDF validatsiya + orphan fayllarni topish/o'chirish; xom SVG bloklangan)
+- [x] `auth` moduli (faqat parol, `mustChangePassword`, JWT HttpOnly cookie, refresh, rate-limit, Origin/CSRF tekshiruv, parol o'zgartirish) + `cli/reset-password.ts`
+- [x] `common` utilitalar: AES-256-GCM shifrlash, `sanitize-html`, i18n `uz` fallback helper (+ Vitest unit testlar)
+- [x] `revalidate` servisi (Next.js `/api/revalidate` webhook)
+- [x] `media` moduli (Multer + `sharp` WebP optimizatsiya + PDF validatsiya + orphan fayllarni topish/o'chirish; xom SVG bloklangan)
 - [ ] `settings` (Telegram token shifrlash + maskirovka), `theme`, `sections` (matnlar + order + visibility), `hero`, `about` modullari
 - [ ] `projects` (Case Study + `SlugRedirect` + reorder) va `services` modullari
 - [ ] `experience`, `skills`, `testimonials` modullari
@@ -119,3 +119,4 @@
 - **2026-12-17:** `About Me` va `Client Testimonials` bo'limlari Stitch'dan olib tashlanishi, kod/Admin panelda esa boshlang'ich holatda `isVisible: false` qilib qoldirilishi belgilandi (`TZ.md` va `PROGRESS.md` yangilandi).
 - **2026-12-17:** **Phase 2 yakunlandi** — GitHub (`Muhammad-cyrogen/portfolio`) ulandi, `backend/` (NestJS + Prisma 6 + 17 ta model + to'liq `seed.ts`) va `frontend/` (Next.js + Tailwind v4 + Stitch `Emerald Obsidian Studio` `variables.css` + shriftlar + anti-FOUC theme) qurildi va builddan muvaffaqiyatli o'tdi.
 - **2026-12-17:** `TZ.md` ga `5.3 Animatsiya va Vizual Effektlar (Motion Spec)` bo'limi qo'shildi (Dot-Grid + Aurora Glow, Cursor Spotlight Border, Magnetic CTA, Reading Progress Bar, Stagger/CountUp/Layout Filter/Marquee).
+- **2026-12-17:** **3-qadam (Backend Core & Security) yakunlandi** — `AuthModule` (faqat parol, `HttpOnly` JWT cookie, rate-limit, `mustChangePassword`), `cli/reset-password.ts`, `OriginGuard` (CSRF), `crypto.util.ts` (AES-256-GCM), `sanitize.util.ts` (XSS), `i18n.util.ts` (`uz` fallback), `RevalidateModule`, `MediaModule` (`sharp` WebP, PDF, xom SVG bloklash, orphan cleanup) qurildi; `nest build` va Vitest (4/4 test) muvaffaqiyatli o'tdi.
