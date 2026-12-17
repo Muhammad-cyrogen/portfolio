@@ -37,8 +37,8 @@ async function bootstrap() {
     }),
   );
 
-  const port = Number(process.env.BACKEND_PORT || 4000);
-  await app.listen(port);
+  const port = Number(process.env.PORT || process.env.BACKEND_PORT || 4000);
+  await app.listen(port, '0.0.0.0');
 }
 
 void bootstrap();
