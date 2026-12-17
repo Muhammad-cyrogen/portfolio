@@ -1,0 +1,247 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContactStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum RedirectEntityType {
+  PROJECT
+  BLOG
+}
+
+enum AnalyticsEventType {
+  PAGE_VIEW
+  PROJECT_VIEW
+  BLOG_VIEW
+  CV_DOWNLOAD
+}
+
+model AdminConfig {
+  id                 String   @id @default("singleton")
+  passwordHash       String
+  mustChangePassword Boolean  @default(true)
+  updatedAt          DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                  String   @id @default("singleton")
+  siteName            String   @default("Muhammadyusuf")
+  logoUrl             String?
+  faviconUrl          String?
+  ogImageUrl          String?
+  seoTitle            Json
+  seoDescription      Json
+  footerText          Json
+  socialLinks         Json     @default("[]")
+  telegramBotTokenEnc String?
+  telegramChatId      String?
+  telegramEnabled     Boolean  @default(false)
+  uiLabels            Json     @default("{}")
+  updatedAt           DateTime @updatedAt
+}
+
+model ThemeConfig {
+  id           String   @id @default("singleton")
+  activePreset String   @default("emerald-obsidian")
+  lightTokens  Json
+  darkTokens   Json
+  updatedAt    DateTime @updatedAt
+}
+
+model SectionConfig {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  navLabel   Json
+  eyebrow    Json
+  heading    Json
+  subheading Json
+  isVisible  Boolean  @default(true)
+  order      Int      @default(0)
+  updatedAt  DateTime @updatedAt
+
+  @@index([order])
+}
+
+model HeroContent {
+  id           String   @id @default("singleton")
+  badge        Json
+  title        Json
+  subtitle     Json
+  codeCard     Json
+  stats        Json     @default("[]")
+  ctaPrimary   Json
+  ctaSecondary Json
+  updatedAt    DateTime @updatedAt
+}
+
+model AboutContent {
+  id         String   @id @default("singleton")
+  title      Json
+  bio        Json
+  avatarUrl  String?
+  highlights Json     @default("[]")
+  updatedAt  DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       Json
+  shortDesc   Json
+  caseStudy   Json     @default("{}")
+  coverImage  String?
+  gallery     String[] @default([])
+  techStack   String[] @default([])
+  category    String   @default("web")
+  liveUrl     String?
+  githubUrl   String?
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  viewsCount  Int      @default(0)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, order])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       Json
+  description Json
+  icon        String   @default("Code2")
+  isVisible   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Experience {
+  id          String    @id @default(cuid())
+  company     String
+  role        Json
+  description Json
+  startDate   DateTime
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  location    Json      @default("{}")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([order])
+}
+
+model Skill {
+  id            String   @id @default(cuid())
+  name          String
+  category      String   @default("frontend")
+  icon          String   @default("Code2")
+  level         Int?
+  showInMarquee Boolean  @default(true)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  authorName String
+  authorRole Json
+  avatarUrl  String?
+  content    Json
+  rating     Int      @default(5)
+  isVisible  Boolean  @default(true)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([order])
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       Json
+  excerpt     Json
+  content     Json
+  coverImage  String?
+  tags        String[]  @default([])
+  readingTime Int       @default(3)
+  isPublished Boolean   @default(false)
+  viewsCount  Int       @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, publishedAt])
+}
+
+model SlugRedirect {
+  id         String             @id @default(cuid())
+  entityType RedirectEntityType
+  oldSlug    String
+  newSlug    String
+  createdAt  DateTime           @default(now())
+
+  @@unique([entityType, oldSlug])
+}
+
+model CvDocument {
+  id             String   @id @default(cuid())
+  lang           String   @unique
+  fileUrl        String
+  fileName       String
+  downloadsCount Int      @default(0)
+  updatedAt      DateTime @updatedAt
+}
+
+model ContactMessage {
+  id            String        @id @default(cuid())
+  name          String
+  contact       String
+  subject       String?
+  message       String
+  status        ContactStatus @default(NEW)
+  telegramSent  Boolean       @default(false)
+  telegramError String?
+  createdAt     DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model MediaFile {
+  id           String   @id @default(cuid())
+  fileName     String   @unique
+  originalName String
+  url          String
+  mimeType     String
+  size         Int
+  createdAt    DateTime @default(now())
+}
+
+model AnalyticsEvent {
+  id          String             @id @default(cuid())
+  type        AnalyticsEventType
+  targetSlug  String?
+  path        String
+  visitorHash String
+  createdAt   DateTime           @default(now())
+
+  @@index([type, createdAt])
+  @@index([visitorHash, targetSlug, createdAt])
+}
