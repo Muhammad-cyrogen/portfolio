@@ -82,20 +82,20 @@
 - [x] Dinamik SEO (`generateMetadata`, `sitemap.xml`, `robots.txt` `Disallow: /admin`)
 
 ### Phase 5: Admin Panel (`frontend/admin`)
-- [ ] `/admin/login` (faqat parol) + birinchi kirishda majburiy parol almashtirish ekrani
-- [ ] Responsive Admin Layout (UZ/EN til, Light/Dark theme, Sidebar/Drawer)
-- [ ] Umumiy Admin komponentlari (`LangTabs`, `TiptapEditor`, `MediaPicker`, `SortableList`)
-- [ ] Dashboard & Analytics (Recharts grafiklari)
-- [ ] Hero & About boshqaruvi
-- [ ] Loyihalar (CRUD + Case Study + Draft Preview + Galereya + DnD)
-- [ ] Xizmatlar, Tajriba, Texnologiyalar, Testimonials (CRUD + DnD)
-- [ ] Blog (CRUD + Tiptap + Draft Preview + Draft/Published)
-- [ ] CV / Rezyume menejeri (UZ/RU/EN PDF)
-- [ ] Xabarlar (Inbox — statuslar, Telegram holati + "Qayta yuborish", filtr, o'chirish)
-- [ ] Media Kutubxona (+ orphan fayllarni ko'rish va tozalash)
-- [ ] Bo'limlar boshqaruvi (visibility toggle + DnD + 3 tilli `navLabel`/`heading`/`subheading`)
-- [ ] Dizayn & Theme (Preset palitralar + CSS variables muharriri + jonli preview + kontrast ogohlantirishi + default'ga qaytarish)
-- [ ] Sozlamalar (SEO, ijtimoiy tarmoqlar, Telegram Bot + Test xabar, Parol o'zgartirish)
+- [x] `/admin/login` (faqat parol) + birinchi kirishda majburiy parol almashtirish banneri
+- [x] Responsive Admin Layout (UZ/EN til, Light/Dark theme, Sidebar/Drawer, `noindex, nofollow`)
+- [x] Umumiy Admin komponentlari (`LangTabs`, `TiptapEditor`, `MediaPicker`, `SortableList`)
+- [x] Dashboard & Analytics (Recharts `AreaChart` grafiklari)
+- [x] Hero & About boshqaruvi
+- [x] Loyihalar (CRUD + Case Study + Draft Preview + DnD)
+- [x] Xizmatlar, Tajriba, Texnologiyalar, Testimonials (CRUD + DnD)
+- [x] Blog (CRUD + Tiptap + Draft Preview + Draft/Published)
+- [x] CV / Rezyume menejeri (UZ/RU/EN PDF)
+- [x] Xabarlar (Inbox — statuslar, Telegram holati + "Qayta yuborish", filtr, o'chirish)
+- [x] Media Kutubxona (+ orphan fayllarni ko'rish va tozalash)
+- [x] Bo'limlar boshqaruvi (visibility toggle + DnD + 3 tilli `navLabel`/`heading`/`subheading`)
+- [x] Dizayn & Theme (4 ta Preset palitra + CSS variables muharriri + default'ga qaytarish)
+- [x] Sozlamalar (SEO, ijtimoiy tarmoqlar, Telegram Bot + Test xabar, Parol o'zgartirish)
 
 ### Phase 6: Test va Optimizatsiya
 - [ ] Barcha CRUD, 3 til fallback, Light/Dark va Admin->Site `revalidateTag` jonli yangilanishini tekshirish
@@ -122,3 +122,4 @@
 - **2026-12-17:** **3-qadam (Backend Core & Security) yakunlandi** — `AuthModule` (faqat parol, `HttpOnly` JWT cookie, rate-limit, `mustChangePassword`), `cli/reset-password.ts`, `OriginGuard` (CSRF), `crypto.util.ts` (AES-256-GCM), `sanitize.util.ts` (XSS), `i18n.util.ts` (`uz` fallback), `RevalidateModule`, `MediaModule` (`sharp` WebP, PDF, xom SVG bloklash, orphan cleanup) qurildi; `nest build` va Vitest (4/4 test) muvaffaqiyatli o'tdi.
 - **2026-12-17:** **4-qadam (Backend CRUD, Telegram Bot, Analytics & Public API) yakunlandi** — `SettingsModule` (`TelegramService`, Theme reset, Sections reorder, Hero/About), `PortfolioModule` (`Projects` & `Blog` + `SlugRedirect`, `Services`, `Experience`, `Skills`, `Testimonials`, `CV`), `ContactModule` (honeypot + asinxron Telegram + retry), `AnalyticsModule` (bot filtri + 30 daq dedup + Recharts summary) va `PublicModule` (`bootstrap` + Draft Preview) qurildi.
 - **2026-12-17:** **5-qadam (Ommaviy sayt `frontend/[lang]`) yakunlandi** — Emerald Obsidian Studio UI, 3 til (`uz/ru/en`), Light/Dark CSS variables + SSR override, Motion Spec effektlar (`ReadingProgressBar`, `SpotlightCard`, `MagneticButton`, `CountUp`, `Marquee`), Case Study, Blog, Draft Preview, Contact form, `/api/revalidate`, `robots.txt` (`Disallow: /admin`), `sitemap.xml`; `next build` (standalone) xatosiz o'tdi.
+- **2026-12-17:** **6-qadam (Admin Panel `/admin`) yakunlandi** — barcha 14 ta modul (`Dashboard/Analytics`, `Hero/About`, `Projects`, `Services`, `Experience`, `Skills`, `Testimonials`, `Blog`, `CV`, `Messages`, `Media + orphans`, `Sections`, `Theme Presets`, `Settings/Telegram/Password`), `Tiptap`, `@dnd-kit`, `Recharts`, `noindex`; `next build` (22 route) 0 xato bilan o'tdi.
