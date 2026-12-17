@@ -218,7 +218,18 @@ Barcha ranglar, shriftlar, radiuslar va soyalar `frontend/src/styles/variables.c
 ### 5.2 Stitch + MCP integratsiya jarayoni
 1. Ushbu TZ kelishilgach, dizayn **Stitch**'da tayyorlanadi (bosh sahifa, Case Study, Blog, Light & Dark variantlar).
 2. Stitch MCP ulangach, dizayndagi layout, typography, spacing va rang tokenlari to'g'ridan-to'g'ri `variables.css` va `frontend/src/components/public/` komponentlariga ko'chiriladi.
-3. Kreativ animatsiyalar (scroll-triggered reveals, smooth marquee, card hover glow/tilt) Framer Motion orqali qo'shiladi; mobil qurilmalarda og'ir mouse/3D effektlari avtomatik o'chiriladi.
+3. Kreativ animatsiyalar Framer Motion va CSS orqali qo'shiladi; mobil qurilmalarda og'ir mouse/hover effektlari avtomatik o'chiriladi.
+
+### 5.3 Animatsiya va Vizual Effektlar (Motion Spec)
+- **Qo'shiladigan premium effektlar (60fps, GPU-accelerated):**
+  - **Dot-Grid + Emerald Aurora Glow:** Hero va Contact fonida nozik nafas oluvchi radial nur.
+  - **Cursor Spotlight Border:** Loyiha va xizmat kartalari ustidan sichqoncha o'tganda `1px` emerald border glow ergashib yuradi (faqat desktop).
+  - **Magnetic CTA tugmalar:** Hero'dagi asosiy tugmalar sichqonchaga 3–4px yumshoq tortiladi (faqat desktop).
+  - **Top Reading Progress Bar:** Sahifa tepasida 2px emerald scroll progress chizig'i (ayniqsa Case Study va Blog uchun).
+  - **Scroll-Reveal Stagger & CountUp:** Bo'limlar va kartalar birin-ketin chiqishi, Hero statistika raqamlari (`15+`, `8+`, `3`) uchun CountUp.
+  - **Layout Filter & Infinite Marquee:** Loyiha kategoriyasi almashtirilganda Framer Motion `layout` qayta joylashuvi; texnologiyalar uchun uzluksiz marquee (hover'da pauza).
+  - **Header Active Indicator & Smooth Theme:** Header'da faol bo'lim chizig'i (`layoutId`) va Light/Dark ranglarining `240ms` silliq almashishi.
+- **Qat'iyan cheklanganlar:** Custom kursor, og'ir 3D/WebGL particles va scroll-jacking ishlatilmaydi (`prefers-reduced-motion` har doim hurmat qilinadi).
 
 ---
 
