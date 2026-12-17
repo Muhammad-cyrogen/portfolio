@@ -19,6 +19,7 @@
 
 - **Faol bosqich:** **BARCHA BOSQICHLAR (0–7 / 1–8 qadamlar) 100% YAKUNLANDI ✅** — VPS Deploy'ga tayyor!
 - **GitHub Repo:** `https://github.com/Muhammad-cyrogen/portfolio` (`main` branch)
+- **Live Sayt (Vercel):** `https://muhammadyusuf-uz.vercel.app` (Dashboard: `https://vercel.com/m-f38e/muhammadyusuf`)
 - **Stitch loyiha linki:** `https://stitch.google.com/projects/10113294795755563176`
 - **Oxirgi yangilanish:** 2026-12-17 17:02 (+05:00)
 - **Muhim qaror (2026-12-17):** `About Me` (`#about`) va `Client Testimonials` (`#testimonials`) bo'limlari boshlang'ich holatda o'chiq (`isVisible: false`) bo'ladi va Stitch bosh sahifasida ko'rinmaydi; lekin Admin panelda mavjud bo'lib, istalgan payt bir klikda yoqish mumkin.

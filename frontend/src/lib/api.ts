@@ -15,9 +15,7 @@ export function getInternalApiUrl(): string {
 }
 
 export function getPublicApiUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api'
-  ).replace(/\/+$/, '');
+  return (process.env.NEXT_PUBLIC_API_URL || '/api').replace(/\/+$/, '');
 }
 
 export async function getBootstrapData(
